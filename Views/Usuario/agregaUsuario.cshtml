@@ -1,0 +1,58 @@
+﻿@model UNIPASS.Models.Usuario
+
+<link rel="stylesheet" href="~/css/usuarios.css" />
+
+<div class="container">
+    <div class="card">
+
+        <h2>Nuevo Usuario</h2>
+
+        <form action="/Usuario/agregaUsuario" method="post">
+
+            <div class="form-group">
+                <label>Nombre</label>
+                <input type="text"
+                       name="Nombre"
+                       placeholder="Escribe el nombre"
+                       required />
+            </div>
+
+            <div class="form-group">
+                <label>Matrícula</label>
+                <input type="text"
+                       name="Matricula"
+                       placeholder="Escribe la matrícula"
+                       required />
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password"
+                       name="Password"
+                       placeholder="Mínimo 4 caracteres"
+                       minlength="4"
+                       required />
+            </div>
+
+            <div class="form-group">
+                <label>Rol</label>
+                <select name="Rol" required>
+                    <option value="">Seleccione un rol</option>
+                    <option value="Alumno">Alumno</option>
+                    <option value="Profesor">Profesor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Grupo</label>
+                <input type="number" name="ID_GRUPO" placeholder="1" />
+            </div>
+
+            <button type="submit">
+                Guardar
+            </button>
+
+        </form>
+
+    </div>
+</div>

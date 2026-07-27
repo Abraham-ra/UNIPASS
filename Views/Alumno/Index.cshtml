@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Panel Alumno";
+}
+
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+
+<div class="login-container">
+    <div class="card">
+
+        <h1>Panel de Alumno(a)</h1>
+
+        <p>
+            <strong>@ViewBag.Nombre</strong>
+        </p>
+
+        <p>
+            Matrícula: @ViewBag.Matricula
+        </p>
+
+        <br />
+
+        <div class="materias">
+
+            <div class="materia-card">
+                <a href="/Alumno/MisMaterias">
+                    Ver Mis Materias
+                </a>
+            </div>
+
+            <div class="materia-card">
+                <a href="/Account/Logout">
+                    Cerrar Sesión
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>

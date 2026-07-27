@@ -1,0 +1,34 @@
+﻿@model List<DateTime>
+
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+
+<div class="login-container">
+    <div class="card">
+
+        <h1>Historial de Asistencias</h1>
+
+        <div class="materias">
+
+            @foreach (var fecha in Model)
+            {
+                <div class="materia-card">
+
+                    <a href="/Asistencia/EditarFecha?idMateria=@ViewBag.IdMateria&idGrupo=@ViewBag.IdGrupo&fecha=@fecha.ToString("yyyy-MM-dd")">
+
+                        @fecha.ToString("dd/MM/yyyy")
+
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+        <br />
+
+        <a href="/Grupo/Index?idMateria=@ViewBag.IdMateria">
+            Volver a grupos
+        </a>
+
+    </div>
+</div>

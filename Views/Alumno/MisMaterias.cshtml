@@ -1,0 +1,31 @@
+﻿@model List<UNIPASS.Models.Materia>
+
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+
+<div class="login-container">
+    <div class="card">
+
+        <h1>Mis Materias</h1>
+
+        <p>Alumno: @ViewBag.Nombre</p>
+
+        <div class="materias">
+
+            @foreach (var materia in Model)
+            {
+                <div class="materia-card">
+
+                    <a href="/Alumno/VerAsistencias?idMateria=@materia.ID_MATERIA">
+                        @materia.NombreMateria
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+        <br />
+
+        <a href="/Alumno/Index">Volver al panel</a>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+﻿@model UNIPASS.Models.AsistenciaRegistrarViewModel
+
+<link rel="stylesheet"
+      href="~/css/login.css"
+      asp-append-version="true" />
+
+<div class="login-container">
+    <div class="card">
+
+        <h1>Editar Asistencia</h1>
+
+        <p>Materia: @Model.NombreMateria</p>
+        <p>Grupo: @Model.NombreGrupo</p>
+        <p>Fecha: @Model.Fecha.ToString("dd/MM/yyyy")</p>
+
+        <form asp-action="GuardarEdicion" method="post">
+
+            <input type="hidden" name="idMateria"
+                   value="@Model.ID_MATERIA" />
+
+            <input type="hidden" name="idGrupo"
+                   value="@Model.ID_GRUPO" />
+
+            <input type="hidden" name="fecha"
+                   value="@Model.Fecha.ToString("yyyy-MM-dd")" />
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Alumno</th>
+                        <th>Asistió</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var alumno in Model.Alumnos)
+                    {
+                        <tr>
+
+                            <td>
+                                @alumno.Nombre
+                            </td>
+
+                            <td>
+                                <input type="checkbox"
+                                       name="alumnosPresentes"
+                                       value="@alumno.ID_USUARIO"
+                                @(Model.AlumnosPresentes.Contains(alumno.ID_USUARIO)
+                                    ? "checked"
+                                    : "") />
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+
+            <br />
+
+            <button type="submit">
+                Guardar Cambios
+            </button>
+
+        </form>
+
+    </div>
+</div>

@@ -1,0 +1,73 @@
+﻿@model UNIPASS.Models.Usuario
+
+<link rel="stylesheet" href="~/css/usuarios.css" />
+
+<div class="container">
+    <div class="card">
+
+        <h2>Editar Usuario</h2>
+
+        <form action="/Usuario/Editar" method="post">
+
+            <input type="hidden"
+                   name="ID_USUARIO"
+                   value="@Model.ID_USUARIO" />
+
+            <div>
+                <label>Nombre</label>
+                <input type="text"
+                       name="Nombre"
+                       value="@Model.Nombre"
+                       required />
+            </div>
+
+            <br />
+
+            <div>
+                <label>Matrícula</label>
+                <input type="text"
+                       name="Matricula"
+                       value="@Model.Matricula"
+                       required />
+            </div>
+
+            <br />
+
+            <div>
+                <label>Password</label>
+                <input type="password"
+                       name="Password"
+                       value="@Model.Password"
+                       minlength="4"
+                       required />
+            </div>
+
+            <br />
+
+            <div>
+                <label>Rol</label>
+                <select name="Rol" required>
+
+                    <option value="Alumno">Alumno</option>
+                    <option value="Profesor">Profesor</option>
+
+                </select>
+            </div>
+
+            <br />
+            
+            <div class="form-group">
+                <label>Grupo</label>
+                <input type="number" name="ID_GRUPO" placeholder="1" />
+            </div>
+
+            <br />
+
+            <button type="submit">
+                Guardar Cambios
+            </button>
+
+        </form>
+
+    </div>
+</div>

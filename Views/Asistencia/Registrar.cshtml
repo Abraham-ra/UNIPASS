@@ -1,0 +1,62 @@
+﻿@model UNIPASS.Models.AsistenciaRegistrarViewModel
+
+@{
+    ViewData["Title"] = "Registrar Asistencia";
+}
+
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+
+<div class="login-container">
+    <div class="card">
+        <h1>Pasar lista</h1>
+
+        <p>Profesor: @ViewBag.Nombre</p>
+        <p>Materia: @Model.NombreMateria</p>
+        <p>Grupo: @Model.NombreGrupo</p>
+
+        <form asp-action="Registrar" asp-controller="Asistencia" method="post">
+            <input type="hidden" name="idMateria" value="@Model.ID_MATERIA" />
+            <input type="hidden" name="idGrupo" value="@Model.ID_GRUPO" />
+
+            <div class="form-group">
+                <label>Fecha</label>
+                <input type="date" name="fecha" value="@Model.Fecha.ToString("yyyy-MM-dd")" />
+            </div>
+
+            <hr />
+
+            @foreach (var alumno in Model.Alumnos)
+            {
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox"
+                               name="alumnosPresentes"
+                               value="@alumno.ID_USUARIO" />
+                        @alumno.Nombre (@alumno.Matricula)
+                    </label>
+                </div>
+            }
+
+            <br />
+
+            <button type="submit">Guardar asistencia</button>
+            <br />
+            <br />
+
+            <a href="/Asistencia/EstadoGrupo?idMateria=@Model.ID_MATERIA&idGrupo=@Model.ID_GRUPO">
+                Ver Estado del Grupo
+            </a>
+
+            <br />
+            <br />
+
+            <a href="/Asistencia/Historial?idMateria=@Model.ID_MATERIA&idGrupo=@Model.ID_GRUPO">
+                Ver Historial de Asistencias
+            </a>
+        </form>
+
+        <br />
+
+        <a href="/Grupo/Index?idMateria=@Model.ID_MATERIA">Volver a grupos</a>
+    </div>
+</div>

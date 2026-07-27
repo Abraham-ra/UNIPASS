@@ -1,0 +1,54 @@
+﻿@model List<UNIPASS.Models.Usuario>
+
+<link rel="stylesheet" href="~/css/usuarios.css" />
+
+<div class="container">
+    <div class="card">
+
+        <h2>Listado de Usuarios</h2>
+
+        <p>
+            <a href="/Usuario/agregaUsuario"
+               class="btn btn-add">
+                + Nuevo Usuario
+            </a>
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Matrícula</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var usuario in Model)
+                {
+                    <tr>
+                        <td>@usuario.ID_USUARIO</td>
+                        <td>@usuario.Nombre</td>
+                        <td>@usuario.Matricula</td>
+                        <td>@usuario.Rol</td>
+
+                        <td>
+                            <a href="/Usuario/Editar/@usuario.ID_USUARIO"
+                               class="btn btn-edit">
+                                Editar
+                            </a>
+
+                            <a href="/Usuario/Eliminar/@usuario.ID_USUARIO"
+                               class="btn btn-delete">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>

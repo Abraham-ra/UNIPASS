@@ -1,0 +1,29 @@
+﻿@model List<UNIPASS.Models.Grupo>
+
+@{
+    ViewData["Title"] = "Grupos";
+}
+
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+
+<div class="login-container">
+    <div class="card">
+        <h1>Grupos</h1>
+        <p>Materia: @ViewBag.NombreMateria</p>
+
+        <div class="materias">
+            @foreach (var grupo in Model)
+            {
+                <div class="materia-card">
+                    <a href="/Asistencia/Registrar?idMateria=@ViewBag.IdMateria&idGrupo=@grupo.ID_GRUPO">
+                        @grupo.NombreGrupo
+                    </a>
+                </div>
+            }
+        </div>
+
+        <br />
+
+        <a href="/Materia/Index">Volver a materias</a>
+    </div>
+</div>

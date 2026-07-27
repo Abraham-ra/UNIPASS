@@ -1,0 +1,94 @@
+﻿@model List<UNIPASS.Models.AsistenciaAlumnoViewModel>
+
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true"/>
+
+<div class="login-container">
+    <div class="card">
+
+        <h1>Historial de Asistemcias</h1>
+
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @item.Fecha.ToString("dd/MM/yyyy")
+                        </td>
+
+                        <td>
+                            @(item.Asistio
+                                ? "Asistencia"
+                                : "Falta")
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+        <br />
+
+        <hr />
+
+        <h3>
+            Porcentaje de asistencia:
+            @ViewBag.Porcentaje.ToString("0.00")%
+        </h3>
+
+        <h3>
+            Faltas: @ViewBag.Faltas / 7
+        </h3>
+
+        @if ((int)ViewBag.Faltas >= 7)
+        {
+            <div style="
+                background:#fee2e2;
+                color:#b91c1c;
+                padding:15px;
+                border-radius:10px;
+                font-weight:bold;
+                margin-top:15px;">
+                ❌ Reprobado por faltas.
+            </div>
+        }
+        else if ((int)ViewBag.Faltas >= 5)
+        {
+            <div style="
+                background:#fef3c7;
+                color:#92400e;
+                padding:15px;
+                border-radius:10px;
+                font-weight:bold;
+                margin-top:15px;">
+                ⚠ Advertencia: estás cerca del límite de faltas.
+            </div>
+        }
+        else
+        {
+            <div style="
+                background:#dcfce7;
+                color:#166534;
+                padding:15px;
+                border-radius:10px;
+                font-weight:bold;
+                margin-top:15px;">
+                ✓ Asistencia satisfactoria.
+            </div>
+        }
+
+        <br />
+
+        <a href="/Alumno/MisMaterias">
+            Volver a materias
+        </a>
+
+    </div>
+</div>

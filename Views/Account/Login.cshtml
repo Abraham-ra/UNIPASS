@@ -1,0 +1,49 @@
+﻿@model UNIPASS.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<link rel="stylesheet" href="~/css/login-page.css" asp-append-version="true" />
+
+<div class="login-container">
+
+    <div class="card">
+
+        <h2>BIENVENIDO(A)!</h2>
+
+        <p>UNIPASS</p>
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post"
+              id="loginForm">
+
+            <div class="form-group">
+
+                <input asp-for="Matricula"
+                       id="matricula"
+                       placeholder="Escribe tu matrícula" />
+
+                <span asp-validation-for="Matricula"></span>
+
+            </div>
+
+            <div class="form-group">
+
+                <input asp-for="Password"
+                       id="password"
+                       type="password"
+                       placeholder="Contraseña" />
+
+                <span asp-validation-for="Password"></span>
+
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        
+    </div>
+
+</div>
+
+<script src="~/js/login.js"></script>

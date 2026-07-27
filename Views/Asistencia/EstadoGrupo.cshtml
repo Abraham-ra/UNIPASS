@@ -1,0 +1,106 @@
+﻿@model List<UNIPASS.Models.EstadoAlumnoViewModel>
+
+@{
+    var reprobados = Model.Count(x => x.Estado == "Reprobado");
+    var advertencias = Model.Count(x => x.Estado == "Advertencia");
+    var normales = Model.Count(x => x.Estado == "Normal");
+}
+
+<link rel="stylesheet"
+      href="~/css/login.css"
+      asp-append-version="true" />
+
+<div class="login-container">
+    <div class="card">
+
+        <h1>Estado del Grupo</h1>
+
+        <div class="resumen-grupo">
+
+            <h3>Resumen</h3>
+
+            <p>
+                Total de alumnos: <strong>@Model.Count</strong>
+            </p>
+
+            <p>
+                ❌ Reprobados: <strong>@reprobados</strong>
+            </p>
+
+            <p>
+                ⚠ Cerca del límite de faltas: <strong>@advertencias</strong>
+            </p>
+
+            <p>
+                ✓ Asistencia satisfactoria: <strong>@normales</strong>
+            </p>
+
+        </div>
+
+        <br />
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Alumno</th>
+                    <th>Faltas</th>
+                    <th>Asistencia</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var alumno in Model)
+                {
+                    <tr>
+
+                        <td>
+                            @alumno.Nombre
+                        </td>
+
+                        <td>
+                            @alumno.Faltas / 7
+                        </td>
+
+                        <td>
+                            @alumno.Porcentaje.ToString("0.00")%
+                        </td>
+
+                        <td>
+
+                            @if (alumno.Estado == "Normal")
+                            {
+                                <span class="estado-ok">
+                                    ✓ Asistencia satisfactoria
+                                </span>
+                            }
+                            else if (alumno.Estado == "Advertencia")
+                            {
+                                <span class="estado-alerta">
+                                    ⚠ Advertencia: Cerca del límite de faltas
+                                </span>
+                            }
+                            else if (alumno.Estado == "Reprobado")
+                            {
+                                <span class="estado-reprobado">
+                                    ❌ Reprobado por faltas
+                                </span>
+                            }
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+
+        <br />
+
+        <a href="/Grupo/Index?idMateria=@ViewBag.IdMateria">
+            Volver a grupos
+        </a>
+
+    </div>
+</div>
