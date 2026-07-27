@@ -16,7 +16,9 @@ namespace UNIPASS.Controllers
         {
             if (HttpContext.Session.GetString("Rol") != "Profesor")
                 return RedirectToAction("Login", "Account");
-            
+
+            ViewBag.Nombre = HttpContext.Session.GetString("Nombre");
+
             int idUsuario = HttpContext.Session.GetInt32("ID_USUARIO")?? 0;
             var materias = _materiaService.ObtenerMateriasProfesor(idUsuario);
 

@@ -43,6 +43,9 @@ namespace UNIPASS.Controllers
 
             string matricula = HttpContext.Session.GetString("Matricula") ?? "";
             var asistencias = _asistenciaService.ObtenerAsistenciasAlumnoPorMateria(matricula, idMateria);
+            var materia = _materiaService.ObtenerMateriaPorId(idMateria);
+           
+            ViewBag.NombreMateria = materia?.NombreMateria;
             ViewBag.Porcentaje = _asistenciaService.ObtenerPorcentajeAsistencia(matricula, idMateria);
             ViewBag.Faltas = _asistenciaService.ObtenerTotalFaltas(matricula, idMateria);
 
